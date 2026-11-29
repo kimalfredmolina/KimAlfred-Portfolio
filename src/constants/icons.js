@@ -84,7 +84,6 @@ export const ICONS = {
     PostgreSQL: postgre,
     Supabase: supabase,
     'MS SQL Server': mssql,
-    TablePlus: tableplus,
 
     // Tools
     Git: git,
@@ -99,6 +98,7 @@ export const ICONS = {
     ClickUp: clickup,
     Postman: postman,
     'Prisma ORM': prisma,
+    TablePlus: tableplus,
     Jira: jira,
 
     //Hosting & Deployment

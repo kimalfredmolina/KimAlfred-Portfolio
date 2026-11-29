@@ -1,9 +1,10 @@
-import { useState } from 'react';
-import { Routes, Route } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { Routes, Route, useLocation } from 'react-router-dom';
 
 import ProfilePage from './components/ProfilePage';
 import AboutPage from './components/AboutPage';
 import SkillsPage from './components/SkillsPage';
+import ExperiencePage from './components/ExperiencePage';
 import ProjectsPage from './components/ProjectsPage';
 import AllProjectsPage from './components/AllProjectsPage';
 import CertificatesPage from './components/CertificatesPage';
@@ -13,6 +14,16 @@ import Antigravity from './components/Antigravity';
 
 const App = () => {
   const [isDark, setIsDark] = useState(true);
+  const { pathname, hash } = useLocation();
+
+  useEffect(() => {
+    if (pathname === '/experience') {
+      document.body.scrollTo({ top: 0, behavior: 'instant' });
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    } else if (pathname === '/' && hash === '#experience') {
+      document.getElementById('experience')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }, [pathname, hash]);
 
   return (
     <>
@@ -30,6 +41,11 @@ const App = () => {
               <Footer isDark={isDark} />
             </>
           }
+        />
+
+        <Route
+          path="/experience"
+          element={<ExperiencePage isDark={isDark} />}
         />
 
         <Route

@@ -1,24 +1,11 @@
-import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
+import { ArrowRight, Briefcase } from 'lucide-react';
 import { EXPERIENCES } from '../constants/experiences';
 import { getIconPath } from '../constants/icons';
+import ExperienceTimeline from './ExperienceTimeline';
 
 const SkillsPage = ({ isDark }) => {
-  const [expandedExperiences, setExpandedExperiences] = useState({});
-
-  const toggleExpanded = (index) => {
-    setExpandedExperiences(prev => ({
-      ...prev,
-      [index]: !prev[index]
-    }));
-  };
-
-  const truncateText = (text, wordLimit = 30) => {
-    const words = text.split(/\s+/).filter(word => word.trim());
-    if (words.length <= wordLimit) return text;
-    return words.slice(0, wordLimit).join(' ') + '...';
-  };
-
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
@@ -50,11 +37,11 @@ const SkillsPage = ({ isDark }) => {
       { name: 'Django' }, { name: 'Node.js' }, { name: 'Express.js' }, { name: 'Next.js' }, { name: 'Nest.js' },
     ],
     '• Database Management': [
-      { name: 'MySQL' }, { name: 'Firebase' }, { name: 'MongoDB' }, { name: 'Supabase' }, { name: 'PostgreSQL' }, { name: 'TablePlus' },
+      { name: 'MySQL' }, { name: 'Firebase' }, { name: 'MongoDB' }, { name: 'Supabase' }, { name: 'PostgreSQL' },
     ],
     '• Tools': [
       { name: 'Git' }, { name: 'Github' }, { name: 'Postman' }, { name: 'Prisma ORM' }, { name: 'Figma' },
-      { name: 'Jest' }, { name: 'Expo' }, { name: 'ClickUp' }, { name: 'Jira' },
+      { name: 'Jest' }, { name: 'Expo' }, { name: 'TablePlus' }, { name: 'ClickUp' }, { name: 'Jira' },
     ],
     '• DevOps': [
       { name: 'Docker' }, { name: 'Github Actions' }, { name: 'CI/CD' },
@@ -130,7 +117,8 @@ const SkillsPage = ({ isDark }) => {
         <motion.div
           variants={itemVariants}
           whileHover={{ y: -4 }}
-          className={`portfolio-card group relative p-8 rounded-2xl overflow-hidden transition-all duration-300 h-fit
+          id="experience"
+          className={`portfolio-card group relative scroll-mt-6 p-8 rounded-2xl overflow-hidden transition-all duration-300 h-fit
             ${isDark
               ? 'bg-neutral-900/90'
               : 'bg-white'
@@ -142,115 +130,29 @@ const SkillsPage = ({ isDark }) => {
             Experience
           </h2>
 
-          <div className="space-y-8">
-            {EXPERIENCES.map((experience, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, x: 20 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: index * 0.2 }}
-                className={`relative pl-6 border-l-2 last:border-transparent group/item ${isDark ? 'border-neutral-800' : 'border-neutral-200'}`}
+          <ExperienceTimeline isDark={isDark} experiences={EXPERIENCES.slice(0, 2)} compact />
+
+          <div className={`mt-6 border-t pt-5 text-center ${isDark ? 'border-neutral-800' : 'border-neutral-200'}`}>
+            <Link
+              to="/experience"
+              className={`group/experience-link relative inline-flex h-12 items-center justify-center overflow-hidden rounded-xl px-8 font-medium transition-all duration-300 border border-red-500/80 shadow-lg shadow-red-500/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-2 ${
+                isDark
+                  ? 'bg-neutral-900 text-white hover:bg-red-600 hover:border-red-500 hover:shadow-[0_0_30px_rgba(239,68,68,0.4)] focus-visible:ring-offset-neutral-900'
+                  : 'bg-white text-neutral-900 hover:bg-red-600 hover:text-white hover:border-red-500 hover:shadow-[0_0_30px_rgba(239,68,68,0.3)] focus-visible:ring-offset-white'
+              }`}
+            >
+              <div className="flex items-center gap-2 translate-x-0 opacity-100 transition-all duration-500 group-hover/experience-link:-translate-x-[150%] group-hover/experience-link:opacity-0">
+                <Briefcase size={18} aria-hidden="true" />
+                <span>Full Experience</span>
+              </div>
+              <div
+                aria-hidden="true"
+                className="absolute flex items-center gap-2 translate-x-[150%] opacity-0 transition-all duration-500 group-hover/experience-link:translate-x-0 group-hover/experience-link:opacity-100 text-white"
               >
-                {/* Timeline dot with ring */}
-                <div className={`absolute -left-[9px] top-1.5 w-4 h-4 rounded-full shadow-md ring-[3px] transition-colors duration-300
-                  ${isDark ? 'bg-neutral-500 ring-[#09090b] group-hover/item:bg-red-500' : 'bg-neutral-400 ring-white group-hover/item:bg-red-600'}`}
-                />
-
-                {/* Top row: role + year badge */}
-                <div className="flex items-start justify-between gap-3 mb-2">
-                  <h3 className={`text-lg font-bold leading-snug ${isDark ? 'text-neutral-200' : 'text-neutral-800'}`}>
-                    {experience.role}
-                  </h3>
-                  <span className={`inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1 rounded-full shadow-sm whitespace-nowrap flex-shrink-0 border transition-colors duration-300
-                    ${isDark ? 'bg-neutral-800 text-neutral-200 border-neutral-700 group-hover/item:bg-red-600 group-hover/item:text-white group-hover/item:border-red-600' : 'bg-neutral-100 text-neutral-800 border-neutral-200 group-hover/item:bg-red-600 group-hover/item:text-white group-hover/item:border-red-600'}`}
-                  >
-                    {index === 0 && (
-                      <span className="relative flex h-2 w-2">
-                        <span className={`animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 bg-red-500`} />
-                        <span className={`relative inline-flex rounded-full h-2 w-2 bg-red-500`} />
-                      </span>
-                    )}
-                    {experience.year}
-                  </span>
-                </div>
-
-                {/* Company */}
-                <p className={`text-sm font-semibold mb-2 transition-colors duration-200 ${isDark ? 'text-neutral-400 group-hover/item:text-red-400' : 'text-neutral-600 group-hover/item:text-red-600'}`}>
-                  {experience.company}
-                </p>
-
-                {/* Divider */}
-                <div className={`border-t mb-3 ${isDark ? 'border-neutral-800' : 'border-neutral-100'}`} />
-
-                {/* Description */}
-                <div>
-                  <ul className={`text-sm mb-3 leading-relaxed space-y-2 ${isDark ? 'text-neutral-400' : 'text-neutral-600'}`}>
-                    {(() => {
-                      const bullets = (expandedExperiences[index] 
-                        ? experience.description 
-                        : truncateText(experience.description)
-                      ).split('•').filter(item => item.trim());
-                      
-                      const isExpanded = expandedExperiences[index];
-                      const isTruncatable = experience.description.split(/\s+/).filter(word => word.trim()).length > 30;
-                      const isTruncated = !isExpanded && isTruncatable;
-
-                      return bullets.map((bullet, idx) => {
-                        const isLast = idx === bullets.length - 1;
-                        return (
-                          <li key={idx} className="flex gap-2">
-                            <span className={`transition-colors duration-200 ${isDark ? 'text-neutral-600 group-hover/item:text-red-500' : 'text-neutral-400 group-hover/item:text-red-600'}`}>•</span>
-                            <span>
-                              {bullet.trim()}
-                              {isLast && isTruncated && (
-                                <button
-                                  onClick={() => toggleExpanded(index)}
-                                  className={`ml-1 font-semibold transition-all duration-200 ${
-                                    isDark
-                                      ? 'text-neutral-300 hover:text-red-400 underline'
-                                      : 'text-neutral-700 hover:text-red-600 underline'
-                                  }`}
-                                >
-                                  See More
-                                </button>
-                              )}
-                              {isLast && isExpanded && isTruncatable && (
-                                <button
-                                  onClick={() => toggleExpanded(index)}
-                                  className={`ml-1 font-semibold transition-all duration-200 ${
-                                    isDark
-                                      ? 'text-neutral-300 hover:text-red-400 underline'
-                                      : 'text-neutral-700 hover:text-red-600 underline'
-                                  }`}
-                                >
-                                  See Less
-                                </button>
-                              )}
-                            </span>
-                          </li>
-                        );
-                      });
-                    })()}
-                  </ul>
-                </div>
-
-                {/* Tech badges */}
-                <div className="flex flex-wrap gap-2">
-                  {experience.technologies.map((tech, techIndex) => (
-                    <span
-                      key={techIndex}
-                      className={`flex items-center gap-1.5 text-xs font-medium px-2.5 py-1.5 rounded-lg shadow-sm border transition-colors duration-200
-                        ${isDark ? 'bg-neutral-800/90 text-neutral-300 border-neutral-700/60 hover:border-red-500/60 hover:text-white' : 'bg-neutral-100 text-neutral-700 border-neutral-200 hover:border-red-500/60 hover:text-black'}`}
-                    >
-                      {getIconPath(tech) && (
-                        <img src={getIconPath(tech)} alt={tech} className="w-4 h-4 object-contain" />
-                      )}
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-              </motion.div>
-            ))}
+                <span>Explore</span>
+                <ArrowRight size={20} />
+              </div>
+            </Link>
           </div>
         </motion.div>
       </motion.div>
