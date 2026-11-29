@@ -66,10 +66,10 @@ const AboutPage = ({ isDark }) => {
             initial={{ opacity: 0, x: -20 }}
             transition={{ duration: 0.5 }}
             whileHover={{ y: -4 }}
-            className={`group relative p-7 rounded-2xl overflow-hidden transition-all duration-300 border
+            className={`portfolio-card group relative p-7 rounded-2xl overflow-hidden transition-all duration-300
               ${isDark
-                ? 'bg-neutral-900/90 border-neutral-800 shadow-[0_8px_30px_rgba(0,0,0,0.5)] hover:border-neutral-700 hover:shadow-[0_12px_40px_rgba(239,68,68,0.08)]'
-                : 'bg-white border-neutral-200/90 shadow-[0_2px_20px_rgba(0,0,0,0.04)] hover:border-neutral-300 hover:shadow-[0_8px_30px_rgba(239,68,68,0.06)]'
+                ? 'bg-neutral-900/90'
+                : 'bg-white'
               }`}
           >
             <div className={`absolute top-4 left-0 w-1 h-16 rounded-r-full transition-colors duration-300 ${isDark ? 'bg-neutral-700 group-hover:bg-red-500' : 'bg-neutral-300 group-hover:bg-red-600'}`} />
@@ -165,10 +165,10 @@ const AboutPage = ({ isDark }) => {
               initial={{ opacity: 0, x: 20 }}
               transition={{ duration: 0.5 }}
               whileHover={{ y: -4 }}
-              className={`group relative p-7 rounded-2xl overflow-hidden transition-all duration-300 border
+              className={`portfolio-card group relative p-7 rounded-2xl overflow-hidden transition-all duration-300
                 ${isDark
-                  ? 'bg-neutral-900/90 border-neutral-800 shadow-[0_8px_30px_rgba(0,0,0,0.5)] hover:border-neutral-700 hover:shadow-[0_12px_40px_rgba(239,68,68,0.08)]'
-                  : 'bg-white border-neutral-200/90 shadow-[0_2px_20px_rgba(0,0,0,0.04)] hover:border-neutral-300 hover:shadow-[0_8px_30px_rgba(239,68,68,0.06)]'
+                  ? 'bg-neutral-900/90'
+                  : 'bg-white'
                 }`}
             >
               <div className={`absolute top-4 left-0 w-1 h-16 rounded-r-full transition-colors duration-300 ${isDark ? 'bg-neutral-700 group-hover:bg-red-500' : 'bg-neutral-300 group-hover:bg-red-600'}`} />
@@ -213,10 +213,10 @@ const AboutPage = ({ isDark }) => {
               initial={{ opacity: 0, x: 20 }}
               transition={{ duration: 0.5 }}
               whileHover={{ y: -4 }}
-              className={`group relative p-7 rounded-2xl overflow-hidden transition-all duration-300 border
+              className={`portfolio-card group relative p-7 rounded-2xl overflow-hidden transition-all duration-300
                 ${isDark
-                  ? 'bg-neutral-900/90 border-neutral-800 shadow-[0_8px_30px_rgba(0,0,0,0.5)] hover:border-neutral-700 hover:shadow-[0_12px_40px_rgba(239,68,68,0.08)]'
-                  : 'bg-white border-neutral-200/90 shadow-[0_2px_20px_rgba(0,0,0,0.04)] hover:border-neutral-300 hover:shadow-[0_8px_30px_rgba(239,68,68,0.06)]'
+                  ? 'bg-neutral-900/90'
+                  : 'bg-white'
                 }`}
             >
               <div className={`absolute top-4 left-0 w-1 h-16 rounded-r-full transition-colors duration-300 ${isDark ? 'bg-neutral-700 group-hover:bg-red-500' : 'bg-neutral-300 group-hover:bg-red-600'}`} />
@@ -284,10 +284,10 @@ const AboutPage = ({ isDark }) => {
         >
           <motion.div
             variants={itemVariants}
-            className={`group relative p-8 rounded-2xl overflow-hidden transition-all duration-300 border
+            className={`portfolio-card group relative p-8 rounded-2xl overflow-hidden transition-all duration-300
               ${isDark
-                ? 'bg-neutral-900/90 border-neutral-800 shadow-[0_8px_30px_rgba(0,0,0,0.5)] hover:border-neutral-700 hover:shadow-[0_12px_40px_rgba(239,68,68,0.08)]'
-                : 'bg-white border-neutral-200/90 shadow-[0_2px_20px_rgba(0,0,0,0.04)] hover:border-neutral-300 hover:shadow-[0_8px_30px_rgba(239,68,68,0.06)]'
+                ? 'bg-neutral-900/90'
+                : 'bg-white'
               }`}
           >
             <div className={`absolute top-4 left-0 w-1 h-20 rounded-r-full transition-colors duration-300 ${isDark ? 'bg-neutral-700 group-hover:bg-red-500' : 'bg-neutral-300 group-hover:bg-red-600'}`} />

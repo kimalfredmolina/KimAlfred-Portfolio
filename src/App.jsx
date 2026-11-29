@@ -17,25 +17,6 @@ const App = () => {
   return (
     <>
       <div className={`fixed top-0 left-0 w-screen h-screen -z-20 transition-colors duration-500 ${isDark ? 'bg-[#09090b]' : 'bg-[#fafafa]'}`} />
-      <div style={{ position: 'fixed', top: 0, left: 0, width: '100vw', height: '100vh', zIndex: -10, pointerEvents: 'none' }}>
-        <Antigravity
-          count={600}
-          magnetRadius={3}
-          ringRadius={4}
-          waveSpeed={0.6}
-          waveAmplitude={1}
-          particleSize={1}
-          lerpSpeed={0.05}
-          color="#ef4444"
-          autoAnimate
-          particleVariance={1}
-          rotationSpeed={0}
-          depthFactor={1}
-          pulseSpeed={3}
-          particleShape="capsule"
-          fieldStrength={10}
-        />
-      </div>
       <Routes>
         <Route
           path="/"

@@ -394,7 +394,7 @@ export default function ProfileCard({ isDark, setIsDark }) {
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
               onClick={(e) => e.stopPropagation()}
-              className={`relative w-full h-[85vh] max-w-5xl rounded-2xl overflow-hidden shadow-2xl border ${isDark ? 'bg-neutral-950 border-neutral-800' : 'bg-white border-neutral-200'
+              className={`portfolio-card relative w-full h-[85vh] max-w-5xl rounded-2xl overflow-hidden ${isDark ? 'bg-neutral-950' : 'bg-white'
                 }`}
             >
               {/* Close Button */}

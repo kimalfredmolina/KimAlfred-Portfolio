@@ -2,6 +2,13 @@
 @tailwind components;
 @tailwind utilities;
 
+@layer components {
+    .portfolio-card {
+        border: 0px solid #737373;
+        box-shadow: 4px 4px 0 #525252;
+    }
+}
+
 ::selection {
     background-color: #ef4444;
     color: #ffffff;

@@ -89,11 +89,11 @@ const ProjectsPage = ({ isDark }) => {
             <motion.div
               key={project.id}
               variants={cardVariants}
-              className={`group rounded-2xl overflow-hidden flex flex-col transition-all duration-300 cursor-pointer border
+              className={`portfolio-card group rounded-2xl overflow-hidden flex flex-col transition-all duration-300 cursor-pointer
                   ${
                     isDark
-                      ? 'bg-neutral-900/90 border-neutral-800 hover:border-red-500 hover:shadow-[0_0_30px_rgba(239,68,68,0.15)]'
-                      : 'bg-white border-neutral-200 hover:border-red-500 hover:shadow-[0_0_30px_rgba(239,68,68,0.12)]'
+                      ? 'bg-neutral-900/90'
+                      : 'bg-white'
                   }
               `}
               onClick={() => setSelectedProject(project)}
@@ -234,8 +234,8 @@ const ProjectsPage = ({ isDark }) => {
               animate="visible"
               exit="exit"
               onClick={(e) => e.stopPropagation()}
-              className={`relative max-w-5xl w-full rounded-2xl overflow-hidden shadow-2xl border ${
-                isDark ? 'bg-neutral-950 border-neutral-800' : 'bg-white border-neutral-200'
+              className={`portfolio-card relative max-w-5xl w-full rounded-2xl overflow-hidden ${
+                isDark ? 'bg-neutral-950' : 'bg-white'
               }`}
             >
               {/* Close Button */}
